@@ -13,7 +13,7 @@ import type { ReactElement } from "react";
 import { cn } from "../lib/utils";
 
 interface dashboardBtn {
-  id?: number;
+  id: number;
   icon?: ReactElement;
   title?: string;
   active?:boolean,

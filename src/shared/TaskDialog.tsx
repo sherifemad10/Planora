@@ -1,9 +1,3 @@
-const items = [
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "System", value: "system" },
-];
-
 import {
   Dialog,
   DialogContent,
@@ -12,7 +6,6 @@ import {
   DialogTitle,
   DialogFooter,
   DialogClose,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 
 import {
@@ -23,9 +16,6 @@ import {
   SelectContent,
   SelectLabel,
   SelectItem,
-  SelectSeparator,
-  SelectScrollUpButton,
-  SelectScrollDownButton,
 } from "@/components/ui/select";
 
 import { type taskCardData } from "@/data/TasksData";
@@ -47,8 +37,8 @@ const TaskDialog = ({
   theme,
 }: {
   taskId: string | number;
-  dialogState?: boolean;
-  setDialogState?: (data: boolean) => void;
+  dialogState: boolean;
+  setDialogState: (data: boolean) => void;
   theme?: string;
 }) => {
   const date = new Date("2026-08-25T12:00:00");
@@ -179,8 +169,6 @@ const TaskDialog = ({
               <section className="flex items-center gap-5">
                 <section className="flex-1">
                   <Select
-                    items={taskStatusChoices}
-                    className=""
                     value={dialogDataObj.status}
                     onValueChange={(value) =>
                       setDialogDataObj({
@@ -218,7 +206,6 @@ const TaskDialog = ({
                 {/* Priority */}
                 <section className="flex-1">
                   <Select
-                    items={items}
                     value={dialogDataObj.priority}
                     onValueChange={(value) =>
                       setDialogDataObj({

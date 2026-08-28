@@ -1,6 +1,5 @@
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 
 
 const SearchBar = ({ handleSearchProcess,searchQuery}:{handleSearchProcess?:(data:string)=>void,searchQuery?:string}) => {
@@ -11,7 +10,7 @@ const SearchBar = ({ handleSearchProcess,searchQuery}:{handleSearchProcess?:(dat
         placeholder="Search..."
         className="w-full bg-[#eaeaea] border-0"
         value={searchQuery}
-        onChange={(e) => handleSearchProcess(e.target.value)}
+        onChange={(e) => handleSearchProcess?.(e.target.value)}
       />
     </Field>
   );

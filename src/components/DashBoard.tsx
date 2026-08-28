@@ -2,7 +2,7 @@
 
 import { Pie, PieChart } from "recharts";
 import { Flower2 } from "lucide-react";
-import {useState,type ReactNode} from "react";
+import {useState} from "react";
 import {v4 as uuid} from "uuid"
 
 import {
@@ -162,7 +162,7 @@ const DashBoard = () => {
         {/* Dashboard Not Completed Tasks */}
         <MainTasksCard title="upcoming tasks" cardHeight="33rem">
           {tasks.map((task) => {
-            if (task.status.toLowerCase() !== "completed") {
+            if (task.status?.toLowerCase() !== "completed") {
               return (
                 <TaskCard
                   key={task.id}

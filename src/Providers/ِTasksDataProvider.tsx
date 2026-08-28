@@ -2,11 +2,23 @@ import { createContext, useContext, type ReactNode,useState ,useEffect} from "re
 import { AllTasksData } from "@/data/TasksData";
 import { type taskCardData } from "@/data/TasksData";
 
-const TasksContext = createContext([]);
+interface ProviderDataTypes {
+  tasks: taskCardData[];
+  allTasksNumber: number;
+  allCompletedTasksNumber: number;
+  allInProgressTasksNumber: number;
+  allPendingTasksNumber: number;
+  addTask: (taskObj: taskCardData) => void;
+  deleteTask: (taskId: string | number) => void;
+  editTask: (taskId: string | number, taskObj: taskCardData) => void;
+  updateTasks: (tasksList: taskCardData[]) => void;
+}
+
+const TasksContext = createContext<ProviderDataTypes | undefined>(undefined);
 
 // Add Data To LocalStorage First
 export const TasksDataProvider=({children}:{children:ReactNode})=>{
-    const [allTasks, setAllTasks] = useState(()=>{
+    const [allTasks, setAllTasks] = useState<taskCardData[]>(()=>{
          const stringifyData = window.localStorage.getItem("tasks")
          if(stringifyData && stringifyData!=="undefined"){
             try{
@@ -20,9 +32,9 @@ export const TasksDataProvider=({children}:{children:ReactNode})=>{
     });
   
     const allTasksNumber = allTasks.length;
-    const allCompletedTasksNumber= allTasks.filter((el) => el.status.toLowerCase() == "completed").length;
-    const allInProgressTasksNumber = allTasks.filter((el) => el.status.toLowerCase() == "in progress",).length;
-    const allPendingTasksNumber = allTasks.filter((el) => el.status.toLowerCase() == "pending").length;
+    const allCompletedTasksNumber= allTasks.filter((el) => el.status?.toLowerCase() == "completed").length;
+    const allInProgressTasksNumber = allTasks.filter((el) => el.status?.toLowerCase() == "in progress",).length;
+    const allPendingTasksNumber = allTasks.filter((el) => el.status?.toLowerCase() == "pending").length;
     
     useEffect(()=>{
         const data = JSON.stringify(allTasks);
@@ -54,7 +66,7 @@ export const TasksDataProvider=({children}:{children:ReactNode})=>{
         
     }
 
-    function deleteTask(taskId){
+    function deleteTask(taskId: string | number){
         if (taskId){
           const updatedData = allTasks.filter((task) => {
             return task.id !== taskId;
@@ -63,7 +75,7 @@ export const TasksDataProvider=({children}:{children:ReactNode})=>{
         }
     }
 
-    function editTask(taskId,taskObj){
+    function editTask(taskId: string | number, taskObj: taskCardData){
         const updatedData=allTasks.map(task=>{
             if(task.id === taskId){
                 return taskObj;
@@ -74,19 +86,7 @@ export const TasksDataProvider=({children}:{children:ReactNode})=>{
         setAllTasks(updatedData)
     }
 
-    interface providerDataTypes {
-      tasks?: taskCardData[];
-      allTasksNumber?: number;
-      allCompletedTasksNumber?: number;
-      allInProgressTasksNumber?: number;
-      allPendingTasksNumber?:number,
-      addTask?: (taskObj: taskCardData) => void;
-      deleteTask?: (taskId: string | number) => void;
-      editTask?: (taskId: string | number, taskObj: taskCardData) => void;
-      updateTasks?: (tasksList: taskCardData[]) => void;
-    }
-    
-    const tasksProviderData: providerDataTypes = {
+    const tasksProviderData: ProviderDataTypes = {
       tasks: allTasks,
       allTasksNumber:allTasksNumber,
       allCompletedTasksNumber:allCompletedTasksNumber,
@@ -107,5 +107,8 @@ export const TasksDataProvider=({children}:{children:ReactNode})=>{
 
 export const useAllTasks=()=>{
    const allData = useContext(TasksContext);
+  if (!allData) {
+    throw new Error("useAllTasks must be used within a TasksDataProvider");
+  }
    return allData;
 }

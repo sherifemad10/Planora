@@ -1,9 +1,8 @@
-import {useState,useMemo,useEffect} from "react";
+import {useState,useMemo} from "react";
 import { ButtonGroup } from "./ui/button-group";
 import { Button } from "./ui/button";
 import SearchBar from "@/shared/SearchBar";
 import TaskCard from "../shared/TaskCard";
-import { type taskCardData } from "@/data/TasksData";
 import { useAllTasks } from "@/Providers/ِTasksDataProvider";
 import { cn } from "@/lib/utils";
 interface btnType{

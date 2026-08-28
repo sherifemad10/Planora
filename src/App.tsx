@@ -3,9 +3,6 @@ import { useState } from "react";
 import SideBar from "./shared/SideBar";
 import Nav from "./shared/Nav";
 import { Plus } from "lucide-react";
-import SearchBar from "./shared/SearchBar";
-import MainBtn from "./shared/MainBtn";
-import TasksBar from "./components/TasksBar";
 import TaskDialog from "./shared/TaskDialog";
 import { useLocation } from "react-router-dom";
 import useTheme from "./hooks/useTheme";
@@ -14,15 +11,18 @@ import { Outlet } from "react-router-dom";
 function App() {
   useTheme();
   const [dialogState, setDialogState] = useState(false);
-  const [currentClickedTaskId, setcurrentClickedTaskId] = useState(0);
+  const [currentClickedTaskId, setcurrentClickedTaskId] = useState<string | number>(0);
   const [currentTheme, setcurrentTheme] = useState("task");
   const [sideBarToggle, setSideBarToggle] = useState(false);
   function handleDialogAppearance() {
     setDialogState(!dialogState);
   }
 
-  function getTaskIdAndTheme(id = -1, theme) {
-    if (id !== -1) {
+  function getTaskIdAndTheme(
+    id?: string | number,
+    theme?: string,
+  ) {
+    if (id !== undefined) {
       setcurrentClickedTaskId(id);
     }
     if (theme) setcurrentTheme(theme);
@@ -104,7 +104,7 @@ function App() {
             icon={<Plus />}
             title={navContentData.title}
             desc={navContentData.subTitle}
-            btnContent={navContentData.btnContent || null}
+            btnContent={navContentData.btnContent || undefined}
             handleSideBarToggle={handleSideBarToggle}
           />
 

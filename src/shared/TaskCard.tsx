@@ -1,5 +1,4 @@
 
-import { useState } from 'react';
 import { taskStateStyle } from '../styles/taskStateStyleConfig';
 import { taskPriorityStyle } from '../styles/taskStateStyleConfig';
 import { cn } from '@/lib/utils';
@@ -11,6 +10,10 @@ import { type taskCardData } from '@/data/TasksData';
 
 import { useOutletContext } from "react-router-dom";
 
+interface AppOutletContext {
+  getTaskIdAndTheme: (id?: string | number, theme?: string) => void;
+  handleDialogAppearance: () => void;
+}
 
 
 ;
@@ -23,7 +26,8 @@ import { useOutletContext } from "react-router-dom";
       iconsState,
     }: taskCardData) => {
       let   { tasks, updateTasks } = useAllTasks();
-      const { getTaskIdAndTheme, handleDialogAppearance } = useOutletContext();
+      const { getTaskIdAndTheme, handleDialogAppearance } =
+        useOutletContext<AppOutletContext>();
       
       function handleTaskState(taskId: string | number) {
         const tempData = tasks;
@@ -47,7 +51,7 @@ import { useOutletContext } from "react-router-dom";
             name="terms-checkbox-2"
             className="size-5 cursor-pointer"
             checked={status == "completed"}
-            onClick={() => handleTaskState(id)}
+            onClick={() => id !== undefined && handleTaskState(id)}
           />
           <h3
             className={cn(
@@ -60,7 +64,7 @@ import { useOutletContext } from "react-router-dom";
           <span
             className={cn(
               "text-md inline-block px-3 py-2 rounded-full capitalize",
-              taskStateStyle[status]?.className,
+              taskStateStyle[status as keyof typeof taskStateStyle]?.className,
             )}
           >
             {status}
@@ -68,7 +72,7 @@ import { useOutletContext } from "react-router-dom";
           <span
             className={cn(
               "text-md inline-block px-3 py-2 rounded-full capitalize",
-              taskPriorityStyle[priority]?.className,
+              taskPriorityStyle[priority as keyof typeof taskPriorityStyle]?.className,
             )}
           >
             {priority}
